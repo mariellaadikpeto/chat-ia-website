@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page Professionnelle</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0;
+        }
+        .section-padding { padding: 80px 0; }
+        .service-box {
+            transition: transform 0.3s;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .service-box:hover { transform: translateY(-10px); }
+        footer { background: #212529; color: white; padding: 40px 0; }
+
+        /* Bouton flottant */
+#chat-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    z-index: 1000;
+}
+
+/* Boîte chat */
+#chat-container {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 300px;
+    display: none;
+    z-index: 1000;
+}
+
+/* Zone messages */
+#chat-box {
+    height: 200px;
+    overflow-y: auto;
+    padding: 10px;
+    background: #f8f9fa;
+}
+    </style>
+</head>
+<body>
+
+    <!-- BOUTON IA -->
+<button id="chat-toggle" class="btn btn-primary rounded-circle">
+    <i class="fas fa-robot"></i>
+</button>
+
+<!-- BOITE CHAT -->
+<div id="chat-container" class="card shadow">
+    <div class="card-header bg-primary text-white d-flex justify-content-between">
+        <span>Assistant IA 🤖</span>
+        <button onclick="toggleChat()" class="btn btn-sm btn-light">X</button>
+    </div>
+
+    <div id="chat-box"></div>
+
+    <div class="p-2">
+        <input type="text" id="message" class="form-control mb-2" placeholder="Écris ton message...">
+        <button onclick="sendMessage()" class="btn btn-primary w-100">Envoyer</button>
+    </div>
+</div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">PRO-WEB</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#accueil">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#a-propos">À propos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link text-warning fw-bold" href="dashboard.html">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="accueil" class="hero text-center">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">Innovez votre Présence Digitale</h1>
+            <p class="lead mb-5">Nous créons des solutions web sur mesure pour propulser votre entreprise vers de nouveaux sommets.</p>
+            <a href="#services" class="btn btn-primary btn-lg px-5">Découvrir nos solutions</a>
+        </div>
+    </header>
+
+    <section id="services" class="section-padding bg-light">
+        <div class="container text-center">
+            <h2 class="mb-5">Nos Services</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 p-4 service-box">
+                        <i class="fas fa-laptop-code fa-3x text-primary mb-3"></i>
+                        <h3>Développement Web</h3>
+                        <p>Sites vitrines et e-commerce optimisés pour tous les supports.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 p-4 service-box">
+                        <i class="fas fa-bullhorn fa-3x text-primary mb-3"></i>
+                        <h3>Marketing Digital</h3>
+                        <p>Boostez votre visibilité grâce au SEO et aux réseaux sociaux.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 p-4 service-box">
+                        <i class="fas fa-paint-brush fa-3x text-primary mb-3"></i>
+                        <h3>Design UI/UX</h3>
+                        <p>Des interfaces modernes centrées sur l'expérience utilisateur.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="a-propos" class="section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" class="img-fluid rounded shadow" alt="Équipe">
+                </div>
+                <div class="col-lg-6 mt-4 mt-lg-0">
+                    <h2>À propos de nous</h2>
+                    <p class="mt-4">Depuis plus de 10 ans, notre agence accompagne les entrepreneurs dans leur transformation numérique. Notre mission est d'allier expertise technique et créativité pour offrir des résultats concrets.</p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success me-2"></i> Équipe d'experts passionnés</li>
+                        <li><i class="fas fa-check text-success me-2"></i> Support technique 24/7</li>
+                        <li><i class="fas fa-check text-success me-2"></i> Approche personnalisée</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Contactez-nous</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card p-4 shadow-sm">
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Nom complet" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control" placeholder="Email" required>
+                                </div>
+                                <div class="col-12">
+                                    <input type="text" class="form-control" placeholder="Objet">
+                                </div>
+                                <div class="col-12">
+                                    <textarea class="form-control" rows="4" placeholder="Votre message" required></textarea>
+                                </div>
+                                <div class="col-12 text-center">
+                                    <button type="submit" class="btn btn-primary btn-lg w-100">Envoyer le message</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <footer class="footer-main">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-12">
+                    <a class="navbar-brand fw-bold text-uppercase fs-3 text-white mb-4 d-block" href="#">
+                        <span class="text-primary">PRO</span>-WEB
+                    </a>
+                    <p class="pe-lg-5">Transformer vos idées en expériences digitales exceptionnelles. Nous combinons expertise technique et vision créative pour propulser votre business.</p>
+                    <div class="mt-4">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-4 col-6">
+                    <h5>Navigation</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#accueil" class="footer-link">Accueil</a></li>
+                        <li><a href="#services" class="footer-link">Nos Services</a></li>
+                        <li><a href="#a-propos" class="footer-link">L'Agence</a></li>
+                        <li><a href="#contact" class="footer-link">Contact</a></li>
+                        <li><a href="#" class="footer-link">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4 col-6">
+                    <h5>Expertise</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Développement Web</a></li>
+                        <li><a href="#" class="footer-link">E-commerce Pro</a></li>
+                        <li><a href="#" class="footer-link">Applications Cloud</a></li>
+                        <li><a href="#" class="footer-link">Stratégie SEO</a></li>
+                        <li><a href="#" class="footer-link">Design UI/UX</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <h5>Nous trouver</h5>
+                    <ul class="list-unstyled contact-info-list">
+                        <li class="mb-3 d-flex align-items-start">
+                            <i class="fas fa-map-marker-alt text-primary mt-1"></i>
+                            <span>123 Avenue de l'Innovation,<br>75008 Paris, France</span>
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-phone-alt text-primary"></i>
+                            <a href="tel:+33123456789" class="text-decoration-none text-reset">+33 1 23 45 67 89</a>
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-envelope text-primary"></i>
+                            <a href="mailto:contact@pro-web.com" class="text-decoration-none text-reset">contact@pro-web.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        <span>&copy; 2026 PRO-WEB Digital Agency. Tous droits réservés.</span>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <a href="#" class="footer-link me-3 mb-0" style="font-size: 13px;">Mentions Légales</a>
+                        <a href="#" class="footer-link mb-0" style="font-size: 13px;">Confidentialité</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+
+function toggleChat() {
+    let chat = document.getElementById("chat-container");
+    if (!chat) return;
+
+    chat.style.display = (chat.style.display === "block") ? "none" : "block";
+}
+
+// bouton flottant (robot)
+window.onload = function () {
+    let btn = document.getElementById("chat-toggle");
+
+    if (btn) {
+        btn.addEventListener("click", toggleChat);
+    }
+};
+
+function sendMessage() {
+    let input = document.getElementById("message");
+    let chat = document.getElementById("chat-box");
+
+    if (!input || !chat) return;
+
+    let msg = input.value.trim();
+    if (msg === "") return;
+
+    // afficher message utilisateur
+    chat.innerHTML += "<p><b>Moi :</b> " + msg + "</p>";
+
+    input.value = "";
+
+    // scroll automatique
+    chat.scrollTop = chat.scrollHeight;
+
+    // message temporaire
+    chat.innerHTML += "<p><i>IA en train de répondre...</i></p>";
+
+    // appel vers ton serveur Python
+    fetch("http://127.0.0.1:5000/chat", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message: msg })
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        // enlever "IA en train de répondre..."
+        chat.innerHTML = chat.innerHTML.replace('<p><i>IA en train de répondre...</i></p>', '');
+
+        // afficher réponse IA
+        chat.innerHTML += "<p><b>IA :</b> " + data.response + "</p>";
+
+        chat.scrollTop = chat.scrollHeight;
+    })
+    .catch(error => {
+        chat.innerHTML += "<p style='color:red;'><b>Erreur :</b> serveur non connecté</p>";
+    });
+}
+</script>
+</body>
+</html>
